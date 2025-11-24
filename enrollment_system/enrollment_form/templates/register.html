@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Shifting Background Colors Animation */
+        @keyframes backgroundShift {
+            0% {
+                background: linear-gradient(45deg, #6a11cb, #2575fc);
+            }
+            25% {
+                background: linear-gradient(45deg, #ff6a00, #ff9e00);
+            }
+            50% {
+                background: linear-gradient(45deg, #f7ff00, #db36a4);
+            }
+            75% {
+                background: linear-gradient(45deg, #ff6a00, #2575fc);
+            }
+            100% {
+                background: linear-gradient(45deg, #6a11cb, #2575fc);
+            }
+        }
+
+        /* Apply background animation */
+        body {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            animation: backgroundShift 15s ease infinite; /* Animated background */
+        }
+
+        /* Center the container (form) */
+        .container {
+            padding: 40px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out; /* Fade in effect for the form */
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Button hover effect */
+        .btn {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #6a11cb;
+        }
+
+        /* Link hover effect */
+        a {
+            text-decoration: none;
+            color: #2575fc;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #6a11cb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Registration Form Container -->
+    <div class="container">
+        <h3 class="text-center">Register</h3>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }} <!-- Renders form fields as paragraphs -->
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+        </form>
+        <a href="{% url 'login' %}">Already have an account? Login here</a>
+    </div>
+</body>
+</html>

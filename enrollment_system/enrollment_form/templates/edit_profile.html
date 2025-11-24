@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* Animated Background */
+        @keyframes backgroundAnimation {
+            0% { background: linear-gradient(45deg, #6a11cb, #2575fc); }
+            50% { background: linear-gradient(45deg, #ff6a00, #ff9e00); }
+            100% { background: linear-gradient(45deg, #6a11cb, #2575fc); }
+        }
+
+        body {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            animation: backgroundAnimation 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        /* Input field styling */
+        .form-control {
+            border-radius: 8px;
+            padding-left: 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 10px rgba(38, 169, 255, 0.8);
+            border-color: #2575fc;
+        }
+
+        .form-group i {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #6a11cb;
+        }
+
+        /* Profile Picture Styling */
+        .profile-picture {
+            border-radius: 50%;
+            border: 3px solid #6a11cb;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.1);
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Button Styling */
+        .btn {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #6a11cb;
+        }
+
+        /* Edit Profile Button */
+        .edit-profile-btn {
+            margin-top: 20px;
+            background-color: #ff6a00;
+            color: white;
+        }
+
+        .edit-profile-btn:hover {
+            background-color: #6a11cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Profile</h2>
+
+    <!-- Profile Picture Upload -->
+    <div class="form-group">
+        <label for="profile_picture"><i class="fas fa-camera-retro"></i>Profile Picture</label>
+        <input type="file" name="profile_picture" class="form-control" id="profile_picture">
+        {% if user.profile.profile_picture %}
+            <img src="{{ user.profile.profile_picture.url }}" alt="Profile Picture" class="profile-picture">
+        {% else %}
+            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-picture">
+        {% endif %}
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- First Name -->
+        <div class="form-group position-relative">
+            <label for="first_name"><i class="fas fa-user"></i>First Name</label>
+            {{ user_form.first_name }}
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-group position-relative">
+            <label for="last_name"><i class="fas fa-user"></i>Last Name</label>
+            {{ user_form.last_name }}
+        </div>
+
+        <!-- Email -->
+        <div class="form-group position-relative">
+            <label for="email"><i class="fas fa-envelope"></i>Email</label>
+            {{ user_form.email }}
+        </div>
+
+        <!-- Phone Number -->
+        {% if user.profile.phone_number %}
+            <div class="form-group position-relative">
+                <label for="phone_number"><i class="fas fa-phone"></i>Phone Number</label>
+                {{ profile_form.phone_number }}
+            </div>
+        {% endif %}
+
+        <!-- Address -->
+        {% if user.profile.address %}
+            <div class="form-group position-relative">
+                <label for="address"><i class="fas fa-home"></i>Address</label>
+                {{ profile_form.address }}
+            </div>
+        {% endif %}
+
+        <!-- Student Number -->
+        {% if user.profile.student_number %}
+            <div class="form-group position-relative">
+                <label for="student_number"><i class="fas fa-graduation-cap"></i>Student Number</label>
+                {{ profile_form.student_number }}
+            </div>
+        {% endif %}
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+
+    <!-- Edit Profile Button -->
+    <a href="{% url 'profile' %}" class="btn btn-warning edit-profile-btn">Back to Profile</a>
+</div>
+
+</body>
+</html>

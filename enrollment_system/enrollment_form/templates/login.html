@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* Shifting Background Colors Animation */
+        @keyframes backgroundShift {
+            0% {
+                background: linear-gradient(45deg, #6a11cb, #2575fc);
+            }
+            25% {
+                background: linear-gradient(45deg, #ff6a00, #ff9e00);
+            }
+            50% {
+                background: linear-gradient(45deg, #f7ff00, #db36a4);
+            }
+            75% {
+                background: linear-gradient(45deg, #ff6a00, #2575fc);
+            }
+            100% {
+                background: linear-gradient(45deg, #6a11cb, #2575fc);
+            }
+        }
+
+        body {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            animation: backgroundShift 15s ease infinite;
+        }
+
+        /* Animating floating elements with random movement */
+        .floating-object {
+            position: absolute;
+            animation: moveRandom 15s linear infinite;
+            opacity: 0.8;
+        }
+
+        .human {
+            font-size: 50px;
+            color: #fff;
+        }
+
+        .notebook {
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .pencil {
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .teacher {
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .school-building {
+            font-size: 50px;
+            color: #fff;
+        }
+
+        .chair {
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .paper {
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .class-card {
+            font-size: 50px;
+            color: #fff;
+        }
+
+        /* Smooth random movement animation */
+        @keyframes moveRandom {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(300px, 150px); }
+            40% { transform: translate(-400px, -200px); }
+            60% { transform: translate(500px, 250px); }
+            80% { transform: translate(-300px, 300px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Container centered with interactive hover effect */
+        .container {
+            padding: 40px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .btn {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #6a11cb;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 10px rgba(38, 169, 255, 0.8);
+            border-color: #2575fc;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2575fc;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #6a11cb;
+        }
+
+        .forgot-password {
+            font-size: 14px;
+            text-decoration: underline;
+            color: #2575fc;
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            color: #6a11cb;
+        }
+
+        /* Welcome message styling */
+        .welcome-frame {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .welcome-frame i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Floating objects (icons) in the background with random movement -->
+    <div class="floating-object human" style="animation-duration: 10s; animation-delay: 0s;">
+        <i class="fas fa-user-graduate"></i>
+    </div>
+    <div class="floating-object notebook" style="animation-duration: 12s; animation-delay: 2s;">
+        <i class="fas fa-book"></i>
+    </div>
+    <div class="floating-object pencil" style="animation-duration: 14s; animation-delay: 4s;">
+        <i class="fas fa-pencil-alt"></i>
+    </div>
+    <div class="floating-object teacher" style="animation-duration: 16s; animation-delay: 6s;">
+        <i class="fas fa-chalkboard-teacher"></i>
+    </div>
+    <div class="floating-object school-building" style="animation-duration: 18s; animation-delay: 8s;">
+        <i class="fas fa-school"></i>
+    </div>
+    <div class="floating-object chair" style="animation-duration: 20s; animation-delay: 10s;">
+        <i class="fas fa-chair"></i>
+    </div>
+    <div class="floating-object paper" style="animation-duration: 22s; animation-delay: 12s;">
+        <i class="fas fa-file-alt"></i>
+    </div>
+    <div class="floating-object class-card" style="animation-duration: 24s; animation-delay: 14s;">
+        <i class="fas fa-id-card"></i>
+    </div>
+
+    <div class="container fade-in">
+        <!-- Welcome Student Frame -->
+        <div class="welcome-frame">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Welcome Student!</h3>
+            <p>We are happy to have you. Please log in to access your dashboard.</p>
+        </div>
+
+        <!-- Login Form -->
+        <h3 class="text-center">Login</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Username <i class="fas fa-user"></i></label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label for="password">Password <i class="fas fa-lock"></i></label>
+                {{ form.password }}
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+        {% if error %}
+            <p class="text-danger">{{ error }}</p>
+        {% endif %}
+        <a href="{% url 'register' %}">Don't have an account? Register here</a>
+        <br>
+        <a href="{% url 'forgot_password' %}">Forgot Password?</a>  <!-- Link to Forgot Password page -->
+    </div>
+</body>
+</html>

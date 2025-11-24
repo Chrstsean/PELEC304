@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(45deg, #f7ff00, #db36a4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-container {
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .dashboard-container h1 {
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .btn {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #6a11cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Welcome to your Dashboard, {{ user.username }}!</h1>
+
+        <!-- Go to Profile Link -->
+        <a href="{% url 'profile' %}" class="btn btn-info">Go to Profile</a>  <!-- This is the Go to Profile link -->
+
+        <!-- Link to Edit Profile -->
+        <a href="{% url 'edit_profile' %}" class="btn btn-warning">Edit Profile</a>
+
+        <!-- Logout Button -->
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</body>
+</html>
